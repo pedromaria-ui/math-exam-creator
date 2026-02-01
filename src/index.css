@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #exam-paper,
+    #exam-paper * {
+        visibility: visible;
+    }
+
+    #exam-paper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    @page {
+        size: auto;
+        margin: 0mm;
+    }
+
+    body {
+        background-color: white;
+    }
+}
