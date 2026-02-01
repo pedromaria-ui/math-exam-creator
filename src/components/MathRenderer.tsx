@@ -54,7 +54,6 @@ export const MathRenderer: React.FC<MathRendererProps> = ({
             // 4. \(...\) (inline)
             // 5. \begin{env}...\end{env} (block)
             const regex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^$]+\$|\\\(.*?\\\)|\\begin\{([\s\S]*?)\}[\s\S]*?\\end\{\2\})/g;
-            const parts = text.split(regex);
 
             // The capture group in the regex for environment name means we get extra parts, 
             // but we only care about the full match.
@@ -100,6 +99,9 @@ export const MathRenderer: React.FC<MathRendererProps> = ({
                         .replace(/&/g, '&amp;')
                         .replace(/</g, '&lt;')
                         .replace(/>/g, '&gt;')
+                        // Basic Markdown Bold
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/__(.*?)__/g, '<strong>$1</strong>')
                         .replace(/\\newline/g, '<br/>')
                         .replace(/\n/g, '<br/>');
                 }

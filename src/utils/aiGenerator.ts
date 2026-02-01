@@ -28,7 +28,8 @@ export async function generateVariantFromPdf(
             4. Instrucciones adicionales del usuario: "${instructions}"
 
             REGLAS CRÍTICAS:
-            - Usa LaTeX ($ o $$) para contenido y soluciones.
+            - Usa LaTeX ($ o $$) EXCLUSIVAMENTE para fórmulas y expresiones matemáticas.
+            - Usa Markdown (**negrita**) para resaltar texto o títulos dentro de las soluciones. NUNCA uses \\textbf{...}.
             - NUNCA uses comandos de etiquetado como \\label o \\ref.
             - Para geometría, genera un 'svgDiagram' siguiendo las reglas de márgenes (40px) y siluetas realistas.
             - Idioma: Español.
@@ -163,14 +164,15 @@ export async function generateExerciseWithAI(prompt: string, apiKey: string, mod
             2. Todas las comillas dobles (") dentro de las cadenas deben estar escapadas con barra invertida (\\").
 
             REGLAS DE CONTENIDO:
-            1. Usa LaTeX ($ o $$) para 'content' y 'solution'.
-            2. MUY IMPORTANTE: NO USES LaTeX ($) dentro del 'svgDiagram'. Los navegadores NO renderizan LaTeX dentro de un SVG. Usa texto normal (ej: "α = 45°").
-            3. LIMPIEZA DE LATEX: Prohibido usar comandos de etiquetado o referenciado como \\label{...}, \\ref{...}, \\tag{...} o entornos like {equation} que los incluyan. Usa solo LaTeX puro para presentar la matemática.
-            4. El texto debe estar en Español.
-            5. Si es geometría/trigonometría, incluye el SVG en 'svgDiagram'.
-            6. FIDELIDAD DE DATOS (CRÍTICO):
+            1. Usa LaTeX ($ o $$) EXCLUSIVAMENTE para fórmulas matemáticas.
+            2. Usa Markdown (**negrita**) para resaltar texto. NUNCA uses \\textbf o comandos similares de LaTeX para texto.
+            3. MUY IMPORTANTE: NO USES LaTeX ($) dentro del 'svgDiagram'. Los navegadores NO renderizan LaTeX dentro de un SVG. Usa texto normal (ej: "α = 45°").
+            4. LIMPIEZA DE LATEX: Prohibido usar comandos de etiquetado o referenciado como \\label{...}, \\ref{...}, \\tag{...} o entornos like {equation} que los incluyan. Usa solo LaTeX puro para presentar la matemática.
+            5. El texto debe estar en Español.
+            6. Si es geometría/trigonometría, incluye el SVG en 'svgDiagram'.
+            7. FIDELIDAD DE DATOS (CRÍTICO):
                - DEBES observar estrictamente los valores numéricos y etiquetas del enunciado proporcionado. Si el usuario cambia un dato (ej: de 45° a 30°), el SVG y la solución DEBEN reflejar ese cambio exacto.
-            7. CALIDAD DE LA SOLUCIÓN (CRÍTICO):
+            8. CALIDAD DE LA SOLUCIÓN (CRÍTICO):
                - La 'solution' debe ser detallada y paso a paso (resolución pedagógica).
                - Debe ser matemáticamente exacta y coherente con los datos exactos del 'content'.
                - Incluye fórmulas intermedias y el resultado final claramente destacado.
